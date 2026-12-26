@@ -1,0 +1,24 @@
+# Bosons and Fermions with a Weak Attraction of Long but Finite Range Can Jump in Density and, at Temperature Zero, Hold Themselves Together
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/DLDCR.KKLTR  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25657239  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25657238
+
+## Abstract
+
+We prove that identical quantum particles, bosons or fermions, with a hard core and a weak attractive pair force of long but finite range have a transition of first order between a thin and a dense phase, at positive temperature and in the ground state, in two or more dimensions. Lieb proved in 1966 that the theory of van der Waals and Maxwell is exact for quantum particles in the limit of infinite range. We show that the transition is there at finite range: the pressure as a function of the chemical potential has a kink, and the free energy is exactly affine between two densities. This holds for almost every strength of the attraction for which the limit theory has a jump, if the range is long enough, depending on the strength. In the ground state more is true if there is no other attraction between the particles, for almost every strength of the attraction that is large enough. Then the thin phase is empty, and the particles form self-bound matter: they hold together without a container, and at pressure zero the density jumps from zero to a positive value. The lowest energy of N particles in the whole space is a negative volume term proportional to N plus a surface term that lies, for large N, between two positive constants times N^((d−1)/d), as in the drop model of nuclei, and there are bound clusters of arbitrarily large size. For bosons that are hard disks all these statements on the ground state hold for almost every strength of the attraction, however small, if the range is long enough. Nothing is assumed about the structure of the phases. They may be superfluid, normal or crystalline. The proof compares an equilibrium state with states that are glued together from pieces of independent copies of itself. The new step is a way to find the domains of a quantum state from the positions of the particles at a mean cost of kinetic energy that is at most a small constant times the mean volume of the walls between the domains.
+
+## Contents
+
+- `paper/quantum_van_der_waals_self_bound_v1.pdf`: the paper (v1, 30 pages).
+- `paper/quantum_van_der_waals_self_bound_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
