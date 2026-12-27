@@ -14,21 +14,23 @@ We prove that identical quantum particles, bosons or fermions, with a hard core 
 
 - `paper/quantum_van_der_waals_self_bound_v1.pdf`: the paper (v1, 30 pages).
 - `paper/quantum_van_der_waals_self_bound_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization ([proof guide](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-
-<!-- TIMESTAMP_PROOFS_START -->
 - The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 - Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE` and `licenses/Apache-2.0.txt`).
 
+<!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 13:20:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981689** (`2026-12-26 13:32:07 UTC`)
+
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (298 files: Lean 4 formalization under `lean/`) | RFC 3161 (DigiCert): `2026-12-27 09:15:38 UTC` (verified) | Bitcoin (OpenTimestamps): Pending confirmation
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
