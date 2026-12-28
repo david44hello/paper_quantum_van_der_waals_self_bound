@@ -2,14 +2,21 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx,tabularx,array}
+\graphicspath{{./}{../}}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \emergencystretch=1.5em
 \raggedbottom
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.55}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \hypersetup{
   pdftitle={Bosons and Fermions with a Weak Attraction of Long but Finite Range Can Jump in Density and, at Temperature Zero, Hold Themselves Together},
   pdfauthor={Dave Goel}
@@ -22,6 +29,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -46,6 +54,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -54,17 +63,60 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that identical quantum particles, bosons or fermions, with a hard core and a weak attractive pair force of long but finite range have a transition of first order between a thin and a dense phase, at positive temperature and in the ground state, in two or more dimensions. Lieb proved in 1966 that the theory of van der Waals and Maxwell is exact for quantum particles in the limit of infinite range. We show that the transition is there at finite range: the pressure as a function of the chemical potential has a kink, and the free energy is exactly affine between two densities. This holds for almost every strength of the attraction for which the limit theory has a jump, if the range is long enough, depending on the strength. In the ground state more is true if there is no other attraction between the particles, for almost every strength of the attraction that is large enough. Then the thin phase is empty, and the particles form self-bound matter: they hold together without a container, and at pressure zero the density jumps from zero to a positive value. The lowest energy of $N$ particles in the whole space is a negative volume term proportional to $N$ plus a surface term that lies, for large $N$, between two positive constants times $N^{(d-1)/d}$, as in the drop model of nuclei, and there are bound clusters of arbitrarily large size. For bosons that are hard disks all these statements on the ground state hold for almost every strength of the attraction, however small, if the range is long enough. Nothing is assumed about the structure of the phases. They may be superfluid, normal or crystalline. The proof compares an equilibrium state with states that are glued together from pieces of independent copies of itself. The new step is a way to find the domains of a quantum state from the positions of the particles at a mean cost of kinetic energy that is at most a small constant times the mean volume of the walls between the domains.\footnotemark[2]
+We prove that identical quantum particles, bosons or fermions, in $\R^d$ ($d\ge2$) with a hard core and a weak attractive pair force of long but finite range (in Kac scaling) have a first-order transition between a thin and a dense phase, at positive temperature and in the ground state. Lieb proved in 1966 that at positive temperature the theory of van der Waals and Maxwell is exact for such quantum particles in the infinite-range limit. We show that this jump persists at finite range, at every fixed temperature $T\ge0$: for almost every attraction strength where the limit theory has a jump, and for long enough finite range (and with one fixed range across most of any closed bounded interval of such strengths), the pressure has a kink in the chemical potential and the free energy is affine between two densities. In the ground state, if there is no other attraction between the particles, for almost every strength of the attraction that is large enough (and for two-dimensional hard-disk bosons, for almost every positive strength), if the range is long enough, the thin phase is empty and the particles form self-bound matter: the density jumps from zero to a positive value at pressure zero. Then the $N$-particle ground-state energy in $\R^d$ is a negative volume term proportional to $N$ plus a surface term between two positive constants times $N^{(d-1)/d}$ for large $N$, and bound clusters exist of arbitrarily large size. Nothing is assumed about the structure of the phases. The proof compares an equilibrium state with states glued from pieces of independent copies of itself, locating the domains by a smooth randomized position test whose mean kinetic cost is at most a small constant times the mean volume of the domain walls.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DLDCR.KKLTR}{mathpreprints.org/DLDCR.KKLTR} and \href{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 13:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25657239}{doi:10.5281/zenodo.25657239} (latest \href{https://doi.org/10.5281/zenodo.25657238}{25657238}) \textperiodcentered{} \href{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/v1}{GitHub v1}
-\item \textbf{2026-12-27, 10:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25681821}{doi:10.5281/zenodo.25681821} (latest \href{https://doi.org/10.5281/zenodo.25657238}{25657238}) \textperiodcentered{} \href{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/v2}{GitHub v2}
+\item \textbf{2026-12-27, 10:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25681821}{doi:10.5281/zenodo.25681821} \textperiodcentered{} \href{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/v2}{GitHub v2}
+\item \textbf{2026-12-28, 00:45 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25701117}{\detokenize{doi:10.5281/zenodo.25701117}} \textperiodcentered{} \href{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/main/lean}}
+\footnotetext[2]{\fontsize{6.6}{7.8}\selectfont\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available): \url{https://github.com/david44hello/paper_quantum_van_der_waals_self_bound/tree/main/lean}}
 \setcounter{footnote}{2}
 
-\section{Introduction and results}
+\section{Introduction}
+
+We prove that identical quantum particles in the continuum $\R^d$ ($d\ge2$), interacting only by pair forces of finite range, have a first-order density jump at every fixed temperature $T\ge0$, and at $T=0$ form self-bound matter without a container. For classical particles in the continuum, Problem~7 of Barry Simon's 1984 Oberwolfach list of fifteen problems in mathematical physics \cite{SimonOberwolfach} asks for a phase transition with pair forces, explicitly including the grand-canonical version in which the density jumps as the chemical potential varies; Lebowitz, Mazel and Presutti \cite{LMP98} likewise called the derivation of a liquid--vapor transition for reasonable pair potentials an outstanding problem. In the quantum setting, Lieb \cite{Lieb66} proved that at positive temperature the theory of van der Waals and Maxwell is exact for bosons and fermions in the infinite-range Kac limit. Here we show that this density jump persists at sufficiently long finite range (small $\gamma>0$, leaving fixed-depth order-one-range potentials open), and that at $T=0$ with no short-range attraction the particles form self-bound matter with surface energy of order $N^{(d-1)/d}$ and arbitrarily large bound clusters (Theorems~\ref{thm:main}--\ref{thm:drop}). Figures~\ref{fig:coverage} and~\ref{fig:selfbound} and Table~\ref{tab:comparison} summarize the prior results and what is proved here.
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_quantum_phase_coverage.pdf}
+\caption{Parameter-space coverage for identical bosons or fermions in $\R^d$ ($d\ge2$) with a hard core and a weak pair attraction $-\alpha\gamma^dJ_0(\gamma(x-y))$ of finite range $1/\gamma$ at fixed temperature $T\ge0$. (a)~Previously known results for identical quantum particles with pair forces in the continuum: Lieb \cite{Lieb66} proved the van der Waals--Maxwell jump in the infinite-range limit $\gamma\to0$; all finite-range $\gamma>0$ regimes remained open for bosons and fermions with pair forces. (b)~Theorems~\ref{thm:main} and~\ref{thm:almost} establish a density jump and an affine free energy on $[\rho_1+\varepsilon,\rho_2-\varepsilon]$ for $0<\gamma\le\gamma_0(\alpha,\varepsilon)$ at almost every $\alpha>\alpha_c$ (all $d\ge2$, square wells included), with one fixed $\gamma\le\gamma_0$ on $\mathcal A\subset[\alpha_a,\alpha_b]$ outside measure at most $\eta$. At $T=0$ with $\varphi\ge0$, for almost every $\alpha>\alpha_{\mathrm{sb}}:=\inf_{\rho>0}2a(\rho)/\rho^2$ (nondegenerate kink at $\mu_*<0$) and $0<\gamma\le\gamma_0(\alpha,\varepsilon)$, Theorems~\ref{thm:selfbound} and~\ref{thm:drop} further prove self-bound matter from the vacuum and the $N^{(d-1)/d}$ surface-energy law; for two-dimensional hard-disk bosons $\alpha_c=\alpha_{\mathrm{sb}}=0$.}
+\label{fig:coverage}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_selfbound_and_droplet.pdf}
+\caption{Zero-temperature self-binding and liquid-drop surface scaling in $\R^d$ ($d\ge2$, $T=0$, $\varphi\ge0$, nondegenerate kink at $\mu_*<0$, $0<\gamma\le\gamma_0$; Theorems~\ref{thm:selfbound} and~\ref{thm:drop}). (a)~Pressure $p_\gamma(\mu)$, illustrated with $a(\rho)=0.6\,\rho^{5/3}/(1-\rho)$ and $\alpha=4.2$: $p_\gamma(\mu)\equiv0$ for all $\mu\le\mu_\gamma<0$ (empty vacuum) and jumps in slope at $\mu_\gamma\in[\mu_*-\varepsilon,\mu_*+\varepsilon]$ to within $\varepsilon$ of $\rho_2$. (b)~Excess energy $E(N)-\mu_\gamma N$ versus $N$ on log--log axes ($d=3$ illustrated): Theorem~\ref{thm:drop} bounds $E(N)-\mu_\gamma N$ between $c$ and $C$ times $\min\{N,N^{(d-1)/d}/\gamma\}$, crossing over at $N=\gamma^{-d}$ to the surface law $N^{(d-1)/d}/\gamma$, with bound clusters in every $[N_0,CN_0]$ ($N_0\ge\gamma^{-d}$).}
+\label{fig:selfbound}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Rigorous phase-transition and self-binding results for quantum and related continuum particle systems ($d$: dimension; $1/\gamma$: Kac range).}
+\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Work & Particles / geometry & Interaction & Range & Result \\
+\midrule
+Lieb \cite{Lieb66} & Bosons, fermions, $\R^d$ & Hard core + Kac pair & $\gamma\to0$ limit & Exact van der Waals--Maxwell jump (all $\alpha>\alpha_c$, $T>0$) \\
+Cassandro--Picco \cite{CassandroPicco}, Ioffe \cite{Ioffe} & Two quantum species, $\R^d$ & Repulsive pair & Finite & Species symmetry breaking ($T>0$; total density need not jump) \\
+Ueltschi \cite{Ueltschi} & Bosons on lattice $\Z^d$ & Lattice pair & Finite & Density jump (comparison with classical ground states) \\
+BKMP \cite{BKMP} & Boltzmann loops, $\R^d$ & Pair + 4-body (LMP) & Finite ($\gamma$ small) & Liquid--vapor coexistence at $T>0$ (no Bose/Fermi statistics) \\
+Seiringer \cite{Seiringer} & Bosons in $\R^3$ ($T=0$) & Radial pair ($v_-\in L^{3/2}$) & Integrable & Bound state for some $N$ when scattering length $<0$ (no hard core) \\
+Fischbacher--Stolz \cite{FischbacherStolz}, our $t$--$J$ paper \cite{GoelTJ} & Quantum spins / $t$--$J$ on lattice & Nearest-neighbor & Finite & Self-bound droplets filling all lattice sites \\
+Zwerger \cite{Zwerger} & Bosons in $\R^3$ ($T=0$) & Effective field theory & Short range & Predicted density jump from vacuum (not rigorous) \\
+LMP \cite{LMP99}, HJLP \cite{HJLP}, Q.~He \cite{HeLow}, our classical paper \cite{Classical} & Classical particles in $\R^d$ & 4-body / boxed / smooth / pair & Finite ($\gamma$ small) & Classical continuum coexistence / density jump ($T>0$) \\
+\midrule
+\textbf{This paper (Thms.~\ref{thm:main}--\ref{thm:drop})} & \textbf{Identical bosons or fermions in $\R^d$, $d\ge2$} & \textbf{Hard core + pair (sq.\ well incl.)} & \textbf{Finite ($\gamma$ small)} & \textbf{Thermodynamic density jump for a.e.\ $\alpha>\alpha_c$ ($T\ge0$, no infinite-volume state construction); at $T=0$ ($\varphi\ge0$, a.e.\ $\alpha>\alpha_{\mathrm{sb}}$), self-bound matter from vacuum, $N^{(d-1)/d}$ surface law, arbitrarily large bound clusters} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{The model}
 Let $d\ge2$. We consider identical particles in $\R^d$, bosons or fermions, with a spin that takes $\mathsf m\ge1$ values. For $N$ particles in a region the Hamiltonian is
@@ -150,6 +202,8 @@ For quantum particles Lieb \cite{Lieb66} proved the theory of van der Waals and 
 
 \emph{Finite volume.} We work on a large torus and with the Gibbs state itself. So we need no states of infinite systems. The price for this is one bit of entropy, for the choice between the two phases on the whole torus.
 
+\paragraph{Organization.} Section~\ref{sec:states} sets up Fock-space states on a torus, the corridor cutoff (Lemma~\ref{lem:corridor}) and the Lebowitz--Penrose--Lieb bound (Lemma~\ref{lem:LP}). Section~\ref{sec:walls} introduces the smooth randomized labels, visible and hidden walls, cheap cut layers and the partition entropy (Figure~\ref{fig:measure}). Section~\ref{sec:measure} bounds the kinetic cost of measuring the partition (Proposition~\ref{prop:measure}), and Section~\ref{sec:compare} proves the splitting and self-gluing inequalities (Propositions~\ref{prop:split} and~\ref{prop:glue}). Section~\ref{sec:proofs} establishes the density gap and proves Theorems~\ref{thm:main} and~\ref{thm:almost}. Section~\ref{sec:selfbound} carries out the zero-temperature asymmetric-label analysis to prove self-binding, the surface-energy bounds and bound clusters (Theorems~\ref{thm:selfbound} and~\ref{thm:drop}). Section~\ref{sec:discussion} discusses the scope of the method and five open problems.
+
 \paragraph{Notation.} $|x|$ is the largest absolute value of a coordinate, except in $\varphi$, in the hard core condition, in gradients and in the distance $\dist(x,\cdot)$ of a point from a set. There it is the Euclidean length. $C$ and $c$ are positive numbers that depend only on $d,\mathsf m,K,T,\varphi,J_0,\alpha,\rho_1,\rho_2,c_W$ and on the smooth auxiliary functions below, which are chosen once and for all. These numbers may change from line to line. We call them numbers \emph{of the type} $c$ or $C$. $C_\delta$ may in addition depend on the number $\delta$ below. $\Delta=\rho_2-\rho_1$. For $T=0$ all terms $T\,S(\cdot)$ and $T\log(\cdot)$ are zero.
 
 \section{States on a torus}\label{sec:states}
@@ -233,6 +287,14 @@ since $-\frac12\sum_kj_kn_0n_k$ has the same mean value as $-\frac{\alpha'}2n_0^
 \end{proof}
 
 \section{Labels and walls}\label{sec:walls}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_quantum_measurement_gluing.pdf}
+\caption{Mechanism of the quantum proof (Sections~\ref{sec:walls}--\ref{sec:compare} and~\ref{sec:selfbound}). (a)~Smooth randomized label probabilities $\pi_1(m),\pi_2(m),\pi_3(m)$ as functions of the range-averaged density $\tilde m_b$ (drawn at $B=6$ for visibility): derivatives are concentrated in the shaded transition bands where $|\pi_G'|\le CB\min(\pi_G,1-\pi_G)$, so by Lemma~\ref{lem:influence} and Proposition~\ref{prop:measure} the upper bound on the mean kinetic cost $\mathcal M$ concentrates on blocks within distance $R+1$ of visible walls and satisfies $\mathcal M\le C_\delta\gamma l^d\bar\sigma\nu^d$. At $T=0$ (Section~\ref{sec:selfbound}), the two-label test re-indexes the dense label as $1$ and assigns $\pi_1(m)\equiv0$ for $m\le3\xi$, so empty space costs zero kinetic energy. (b)~In case~A with $\theta_i>0$ (Propositions~\ref{prop:split}--\ref{prop:glue}), the measured torus partition $\Pi=(\hat A_0,\hat A_1,\hat A_2)$ absorbs hidden walls $\mathcal H$ into domains and places cut layers $L_j,L_{j+1}$ inside each visible wall $\Gamma$, followed by self-gluing of independent dense-phase copies $\hat A_2^1,\hat A_2^2,\dots$ across narrow Dirichlet corridors $\mathsf C$ (Lemma~\ref{lem:corridor}) using Lieb--Ruskai strong subadditivity.}
+\label{fig:measure}
+\end{figure}
+
 \subsection{Smooth averages and random labels}
 We put $\zeta=\frac\Delta{16}$. Let $\kappa_0\ge0$ be a smooth function on $\R^d$ with support in $[-1,1]^d$ and integral $1$, and for $0<t\le1$ let $\mathsf J=J_0*t^{-d}\kappa_0(\cdot/t)$. This is a smooth function with integral $1$ and with support in $[-2,2]^d$. Let
 \begin{equation}\label{eq:mtilde}
@@ -256,6 +318,7 @@ The numbers $t$ and $t_0$ are fixed now. We always assume $\delta\le t_0$.
 \begin{equation}\label{eq:B}
  B=\gamma^{-(d+\frac12)} .
 \end{equation}
+This choice of $B$ makes false labels exponentially rare compared with the block volume $l^d$, while keeping the kinetic cost of the measurement in Section~\ref{sec:measure} small compared with the price of the walls (Figure~\ref{fig:measure}(a)).
 Let $\psi:\R\to[0,1]$ be smooth and nondecreasing with $\psi=0$ on $(-\infty,1]$ and $\psi=1$ on $[2,\infty)$, and $u_i(m)=\psi(|m-\rho_i|/\zeta)$. For each $m$ at least one of the numbers $u_1$, $u_2$ is $1$. Put $h_1=-Bu_1$, $h_2=-Bu_2$, $h_3=-B(1-u_1u_2)$ and
 \[
  \pi_g(m)=\frac{e^{h_g(m)}}{e^{h_1(m)}+e^{h_2(m)}+e^{h_3(m)}},\qquad g\in\{1,2,3\}.
@@ -298,7 +361,7 @@ Let $b\notin\hat{\mathsf w}$ be a neighbor of $b'\in\hat{\mathsf w}$. If $b'\not
 We lift a neighborhood of the box of $\mathsf w$ to $\Z^d$. Let $K_1$ be the union of the closed cubes of the blocks in $\hat{\mathsf w}$, and $K_2$ the same for the blocks of $\Z^d$ that are not in $\hat{\mathsf w}$. Both sets are closed, and their union is $\R^d$. They are connected. For $K_2$ this follows since in $\B\setminus\hat{\mathsf w}$ each block of the box is connected with a block outside of the box, by a path that stays in the box until it leaves it for the first time, and since the outside of a box in $\Z^d$ is connected. The space $\R^d$ is unicoherent \cite{Kuratowski}: so $K_1\cap K_2$ is connected. All cubes of $K_2$ that contain a given point of $K_1\cap K_2$ are neighbors of each other with values of $\mathsf t$ that are not zero, so they have the same value. This gives a function on $K_1\cap K_2$ with values in $\{1,2\}$, and both of its level sets are closed. So it is constant.
 \end{proof}
 
-\paragraph{Hidden and visible walls.} For $n\ge0$ let
+\paragraph{Hidden and visible walls.} Small walls are absorbed into the surrounding domains so that the remaining visible walls carry enough free-energy price to beat the entropy of the partition; the cutoff $\mathsf N$ in \eqref{eq:threshold} marks the scale at which the wall density stops decaying exponentially. For $n\ge0$ let
 \[
  \sigma_n=\P\bigl(\text{the block }0\text{ belongs to a wall with a diameter larger than }n\bigr).
 \]
@@ -360,6 +423,7 @@ Let $b\in\mathsf w$, and assume that there is no false label at the blocks at di
 \end{proof}
 
 For a connected set $\mathsf w$ with $\diam\mathsf w>\mathsf N$ let $\E_{\mathsf w}[\,\cdot\,]=\E[\,\cdot\,;\,\mathsf w\text{ is a wall}]$. On this event $\mathsf w$ is visible. For $b\in\mathsf w$ the number $\mathsf d(b)$ is the distance of $b$ from $\B\setminus\mathsf w$, if $\mathsf w\ne\B$. (For $\mathsf w=\B$ we put $\mathsf d(b)=\infty$.) Indeed, a block outside of $\mathsf w$ that is nearest to $b$ is a neighbor of a block of $\mathsf w$. So it has $\mathsf t\ne0$ and is not in $\Gamma$. For $1\le j\le M+1$ let $L_j(\mathsf w)=\{b\in\mathsf w:(j-1)D<\mathsf d(b)\le jD\}$. This set depends only on the set $\mathsf w$.
+Cutting the pair interaction at the outer edge of a wall leaves boundary fluctuation terms $v_bv_{b'}$; the next lemma picks an interior shell $j(\mathsf w)$ where the mean fluctuation is beaten by the price of the wall.
 \begin{lemma}[A cheap cut]\label{lem:cut}
 There are $M$ and $C_\delta$ such that for each such $\mathsf w$ there is $j=j(\mathsf w)\in\{2,\dots,M-1\}$ with
 \begin{equation}\label{eq:cut}
@@ -736,6 +800,7 @@ There is $c_3>0$ with $c_3\ge cM^{-d}$, independent of $\delta$, such that for e
 Let $b\in\mathsf w_+$, and assume that there is no false label at the blocks at distance at most $R$ from $b$. Since $\mathsf t_b=0$, there is a block $b_1$ with $|b_1-b|\le R$ and $g_{b_1}=0$, so $\tilde m_{b_1}<\rho_2-\zeta$. All blocks at distance at most $R$ from $b_1$ are in $\mathsf w$. If $\tilde m_{b_1}\ge\frac34\xi$, we put $b_*=b_1$. Otherwise we go from $b_1$ to $b$ on a path of neighbors that stays at distance at most $R$ from $b$, and $b_*$ is the first block with $\tilde m\ge\frac34\xi$. It exists, since $\tilde m_b\ge\xi$, and $\tilde m_{b_*}\le\frac78\xi$. So \emph{$b_*$ and all blocks before it have the label $0$ for certain}, and they belong to the same wall as $b_1$. In both cases $g_{b_*}=0$, $\frac34\xi\le\tilde m_{b_*}\le\rho_2-\zeta$, $|b_*-b|\le R$, and all blocks at distance at most $R$ from $b_*$ are in $\mathsf w$. The at least $(t_0/\delta)^d$ blocks $b'$ with $|b'-b_*|\le t_0/\delta\le D$ are in $\mathsf Y\cap\mathsf w$ by \eqref{eq:smooth0}. So $z_{b'}\ge c_1$ by Lemma~\ref{lem:pay}~(b), and $\mathsf d(b')>R-D=(M+1)D$. Sum over all $b$ of this kind. There are at least $|\mathsf w_+|-(2R+1)^d\mathsf f(\mathsf w)$ of them, and each $b'$ is counted at most $(2R+2D+1)^d\le(CM/\delta)^d$ times. This gives both claims.
 \end{proof}
 
+Unlike Lemma~\ref{lem:false}, empty space receives the label $0$ with probability $1$, so a large empty region $V$ contributes no false labels of its own and is collapsed onto its boundary shell $C(V)$ before counting connected sets.
 \begin{lemma}[False labels are rare near visible walls]\label{lem:false0}
 For each $\eta\in(0,1)$ and fixed $\delta$ there is $\kappa_1>0$ such that for small $\gamma$
 \[
@@ -946,7 +1011,7 @@ and $\norm{\bar u_q\Psi_n}\to0$ for $n\to\infty$. For large $q$ there is no forc
 For $n\to\infty$ and then $q\to\infty$ we get $\lambda\ge E_2$.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:interval}
 As in Theorem~\ref{thm:almost}~(b) the propositions of this section hold for all strengths near $\alpha$ with the same $\gamma_0$. So for each closed and bounded interval of strengths $\alpha$ with $a(\rho)<\frac\alpha2\rho^2$ for some $\rho$ there is one range $1/\gamma$ for which the particles are self-bound at all strengths of the interval, except for a set of small measure. Apart from $a(\rho)/\rho\to0$ in Section~\ref{sec:bound}, the assumption $\varphi\ge0$ is needed only for blocks with few particles, in Lemma~\ref{lem:energy0}, and to leave out the energy of $\varphi$ between different blocks. For $\varphi$ with an attractive part one needs there a bound without errors at the boundaries of the blocks. We do not consider this here.
 \end{remark}
 
@@ -955,13 +1020,41 @@ The number $n_*$ can be replaced by any smaller positive number, and the factor 
 \end{remark}
 
 
-\section{Remarks}
-\begin{itemize}[leftmargin=1.6em]
-\item \emph{What the theorems do not say.} The range that is needed is large, and the proof gives no useful number for it. The attraction between two particles is of the order $\gamma^d$. A well of a fixed depth, or with a range of the order of the diameter of the particles, is not covered. At the exceptional strengths we have no general result: Theorems~\ref{thm:main}, \ref{thm:selfbound} and \ref{thm:drop} need a kink that is nondegenerate. We do not say whether the phases are superfluid, normal or crystalline.
-\item \emph{Temperature.} In the classical case the temperature enters only through the ratio of the strength and $T$, for hard spheres. Here $a$ depends on $T$ in another way, through the kinetic energy. So we have a statement for almost every strength at each fixed temperature, and not for almost every temperature at each fixed strength.
-\item \emph{What is used about quantum mechanics.} The entropy is strongly subadditive, the kinetic energy is local, and to measure a function of the positions costs the square of its gradient. The statistics of the particles plays no role in the proof. It enters only through the function $a$.
-\item \emph{Where $d\ge2$ enters.} In one dimension a wall can have the thin phase on its left side and the dense phase on its right side, so it cannot be hidden. In Section~\ref{sec:selfbound} there is only one kind of domains, and $d\ge2$ is used only in the proof of Lemma~\ref{lem:false0} and for the geometric series in the proof of the upper bound in Theorem~\ref{thm:drop}.
-\end{itemize}
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the theorems do not say.} The range $1/\gamma$ that is needed is large, and the proof gives no useful bound for it. The attraction between two particles is of the order $\gamma^d$; a well of a fixed depth, or with a range of the order of the diameter of the particles, is not covered. At the exceptional strengths we have no general result, because Theorems~\ref{thm:main}, \ref{thm:selfbound} and~\ref{thm:drop} require a nondegenerate kink. We also say nothing about whether the phases are superfluid, normal or crystalline.
+
+\paragraph{Temperature, quantum ingredients, and dimension.} For classical hard spheres \cite{Classical} the temperature enters only through the ratio of the attraction strength and $T$. Here $a(\rho)$ depends on $T$ through the kinetic energy as well, so our results hold for almost every strength $\alpha$ at each fixed temperature $T$, rather than for almost every temperature at a fixed strength. What the proof uses about quantum mechanics is minimal: strong subadditivity of the entropy \cite{HLS,LiebRuskai}, locality of the kinetic energy, and the gradient-squared cost of measuring a smooth function of the particle positions. Particle statistics plays no role in the argument and enters only through $a(\rho)$. In one dimension a wall can have the thin phase on its left and the dense phase on its right and cannot be hidden. In Section~\ref{sec:selfbound}, where there is only one type of domain, $d\ge2$ enters only in Lemma~\ref{lem:false0} and in the geometric series for the upper bound in Theorem~\ref{thm:drop}.
+
+\paragraph{Sharp surface tension and droplet shape.} Theorem~\ref{thm:drop} gives the $N^{(d-1)/d}$ scaling of the surface energy at fixed small $\gamma$, without determining the leading constant or the shape of a cluster. In a subsequent companion paper \cite{Goel294E}, building on Theorems~\ref{thm:selfbound} and~\ref{thm:drop} and the estimates of Section~\ref{sec:selfbound}, we determine both in the simultaneous limit $\gamma\to0$ followed by $N\gg\gamma^{-d}$: the surface energy per unit area converges to $\gamma^{-1}$ times the one-dimensional van der Waals surface tension, and every low-energy state forms a single round drop (or Wulff body for anisotropic $J_0$). At a fixed finite range $\gamma>0$, the large-$N$ limit remains open and may depend on crystalline anisotropy of the dense phase.
+
+\begin{conjecture}[Surface-energy limit at fixed finite range]\label{conj:surface}
+Under the hypotheses of Theorem~\ref{thm:drop}, for every fixed $0<\gamma\le\gamma_0$ the limit
+\[
+ c_\gamma := \lim_{N\to\infty}\frac{E(N)-\mu_\gamma N}{N^{(d-1)/d}}
+\]
+exists and lies in $(0,\infty)$.
+\end{conjecture}
+
+Since $E(N)-\mu_\gamma N$ is subadditive and bounded between two positive multiples of $N^{(d-1)/d}/\gamma$ by \eqref{eq:drop}, a finite-range Wulff variational principle is expected to govern the large-cluster limit even if the bulk ground state breaks translation symmetry.
+
+\begin{conjecture}[Self-binding with an attractive short-range force]\label{conj:shortrange}
+Theorems~\ref{thm:selfbound} and~\ref{thm:drop} remain true when the short-range potential $\varphi$ is allowed to have a bounded attractive part, provided the reference system alone does not self-bind ($a(\rho)/\rho\to0$ as $\rho\to0$) and the kink at $\mu_*<0$ is nondegenerate.
+\end{conjecture}
+
+As noted in Remark~\ref{rem:interval}, the assumption $\varphi\ge0$ is used only in Lemma~\ref{lem:energy0} for blocks with few particles and to discard the interaction of $\varphi$ between distinct blocks; a short-range repulsion-plus-attraction potential that fails to bind on its own should still yield zero-error control on nearly empty regions once boundary interactions between low-density blocks are absorbed into the kinetic and chemical-potential terms.
+
+\begin{openquestion}[Nature of the phases and infinite-volume states]\label{oq:phases}
+At a coexistence point $\mu_\gamma$ of Theorem~\ref{thm:main} or~\ref{thm:selfbound}, determine whether the dense phase is a superfluid, a normal liquid or a crystal, and construct distinct infinite-volume KMS or ground states realizing the two coexisting densities.
+\end{openquestion}
+
+\begin{openquestion}[Bound clusters for every sufficiently large $N$]\label{oq:allN}
+Under the hypotheses of Theorem~\ref{thm:drop}, does the strict subadditivity $E(N)<E(k)+E(N-k)$ for all $0<k<N$ hold for every sufficiently large $N$, or can parity or shell effects (for instance for fermions) leave arbitrarily large values of $N$ without a bound $N$-particle ground state between the clusters guaranteed in every interval $[N_0,CN_0]$?
+\end{openquestion}
+
+\begin{openquestion}[Fixed-depth pair potentials and effective range bounds]\label{oq:short}
+Establish a first-order density jump or zero-temperature self-binding for identical bosons or fermions in $\R^d$ ($d\ge2$) interacting via a pair potential of fixed depth and order-one range, such as a hard core plus a fixed square well or a Lennard--Jones potential, and obtain effective bounds on the threshold $\gamma_0$ in the Kac regime.
+\end{openquestion}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
@@ -970,96 +1063,113 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 
 \bibitem{BKMP} F. Baffioni, T. Kuna, I. Merola and E. Presutti,
 A liquid vapor phase transition in quantum statistical mechanics,
-preprint, \href{https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=04-108}{mp\_arc 04-108} (2004).
-Expanded version: \href{https://arxiv.org/abs/2611.05641}{arXiv:2611.05641} (2026).
+preprint, \href{https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=04-108}{mp\_arc 04-108} (2004);
+expanded version, \href{https://arxiv.org/abs/2611.05641}{arXiv:2611.05641} (2026)
 
 \bibitem{CassandroPicco} M. Cassandro and P. Picco,
 Existence of a phase transition in a continuous quantum system,
-J. Stat. Phys. \textbf{103} (2001), 841--856.
-\href{https://doi.org/10.1023/A:1010352720562}{doi:10.1023/A:1010352720562}.
+J. Stat. Phys. \textbf{103} (2001), 841--856,
+\href{https://doi.org/10.1023/A:1010352720562}{doi:10.1023/A:1010352720562}
 
-\bibitem{Classical} D. Goel,
-Weak attraction of long but finite range makes the density of hard spheres jump, as in the theory of van der Waals,
-\href{https://doi.org/10.5281/zenodo.25654637}{doi:10.5281/zenodo.25654637} (2026).
+\bibitem{Shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer,
+Some intersection theorems for ordered sets and graphs,
+J. Combin. Theory Ser. A \textbf{43} (1986), 23--37,
+\href{https://doi.org/10.1016/0097-3165(86)90019-1}{doi:10.1016/0097-3165(86)90019-1}
 
 \bibitem{Dyson} F. J. Dyson,
 Ground-state energy of a hard-sphere gas,
-Phys. Rev. \textbf{106} (1957), 20--26.
-\href{https://doi.org/10.1103/PhysRev.106.20}{doi:10.1103/PhysRev.106.20}.
+Phys. Rev. \textbf{106} (1957), 20--26,
+\href{https://doi.org/10.1103/PhysRev.106.20}{doi:10.1103/PhysRev.106.20}
 
 \bibitem{FischbacherStolz} C. Fischbacher and G. Stolz,
 Droplet states in quantum XXZ spin systems on general graphs,
-J. Math. Phys. \textbf{59} (2018), no.~5, article 051901.
-\href{https://doi.org/10.1063/1.5023216}{doi:10.1063/1.5023216}.
+J. Math. Phys. \textbf{59} (2018), no.~5, article 051901,
+\href{https://doi.org/10.1063/1.5023216}{doi:10.1063/1.5023216}
 
 \bibitem{FrankLieb} R. L. Frank and E. H. Lieb,
 A compactness lemma and its application to the existence of minimizers for the liquid drop model,
-SIAM J. Math. Anal. \textbf{47} (2015), 4436--4450.
-\href{https://doi.org/10.1137/15M1010658}{doi:10.1137/15M1010658}.
+SIAM J. Math. Anal. \textbf{47} (2015), 4436--4450,
+\href{https://doi.org/10.1137/15M1010658}{doi:10.1137/15M1010658}
 
 \bibitem{GoelTJ} D. Goel,
 Strong exchange separates electrons and holes in the $t$--$J$ model into two phases at every density,
-\href{https://doi.org/10.5281/zenodo.25589225}{doi:10.5281/zenodo.25589225} (2026).
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25589225}{doi:10.5281/zenodo.25589225}
+
+\bibitem{Classical} D. Goel,
+Weak attraction of long but finite range makes the density of hard spheres jump, as in the theory of van der Waals,
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25654637}{doi:10.5281/zenodo.25654637}
+
+\bibitem{Goel294E} D. Goel,
+Quantum particles can form one round drop without a container, with the surface tension of van der Waals,
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25661062}{doi:10.5281/zenodo.25661062}
 
 \bibitem{HLS} C. Hainzl, M. Lewin and J. P. Solovej,
 The thermodynamic limit of quantum Coulomb systems. Part II. Applications,
-Adv. Math. \textbf{221} (2009), 488--546.
-\href{https://doi.org/10.1016/j.aim.2008.12.011}{doi:10.1016/j.aim.2008.12.011}.
-\href{https://arxiv.org/abs/0806.1709}{arXiv:0806.1709}.
+Adv. Math. \textbf{221} (2009), 488--546,
+\href{https://doi.org/10.1016/j.aim.2008.12.011}{doi:10.1016/j.aim.2008.12.011} \textperiodcentered{}
+\href{https://arxiv.org/abs/0806.1709}{arXiv:0806.1709}
 
 \bibitem{HeLow} Q. He (contributor),
 Density coexistence for hard spheres with a long-range attractive pair interaction,
-\href{https://hexagonmath.org/2610.00734v1}{Hexagon 2610.00734v1} (2026), 21~pp.
+\href{https://hexagonmath.org/2610.00734v1}{Hexagon 2610.00734v1} (2026), 21~pp
 
 \bibitem{HJLP} Q. He, I. Jauslin, J. Lebowitz and R. Peled,
 Liquid--vapor transition in a model of a continuum particle system with finite-range modified Kac pair potential,
-Commun. Math. Phys. \textbf{407} (2026), no.~11, article~240.
-\href{https://doi.org/10.1007/s00220-026-05735-w}{doi:10.1007/s00220-026-05735-w}.
-\href{https://arxiv.org/abs/2510.24825}{arXiv:2510.24825}.
+Commun. Math. Phys. \textbf{407} (2026), no.~11, article~240,
+\href{https://doi.org/10.1007/s00220-026-05735-w}{doi:10.1007/s00220-026-05735-w} \textperiodcentered{}
+\href{https://arxiv.org/abs/2510.24825}{arXiv:2510.24825}
 
 \bibitem{Ioffe} D. Ioffe,
 A note on the quantum Widom--Rowlison model,
-J. Stat. Phys. \textbf{106} (2002), 375--384.
-\href{https://doi.org/10.1023/A:1013192600850}{doi:10.1023/A:1013192600850}.
+J. Stat. Phys. \textbf{106} (2002), 375--384,
+\href{https://doi.org/10.1023/A:1013192600850}{doi:10.1023/A:1013192600850}
 
 \bibitem{Kuratowski} K. Kuratowski,
-\emph{Topology}, Vol.~II, Academic Press, 1968.
-\href{https://doi.org/10.1016/C2013-0-11023-9}{doi:10.1016/C2013-0-11023-9}.
+\emph{Topology}, Vol.~II, Academic Press, 1968,
+\href{https://doi.org/10.1016/C2013-0-11023-9}{doi:10.1016/C2013-0-11023-9}
 
-\bibitem{LebowitzPenrose} J. L. Lebowitz and O. Penrose,
-Rigorous treatment of the van der Waals--Maxwell theory of the liquid-vapor transition,
-J. Math. Phys. \textbf{7} (1966), 98--113.
-\href{https://doi.org/10.1063/1.1704821}{doi:10.1063/1.1704821}.
+\bibitem{LMP98} J. L. Lebowitz, A. E. Mazel and E. Presutti,
+Rigorous proof of a liquid--vapor phase transition in a continuum particle system,
+Phys. Rev. Lett. \textbf{80} (1998), 4701--4704,
+\href{https://doi.org/10.1103/PhysRevLett.80.4701}{doi:10.1103/PhysRevLett.80.4701}
 
 \bibitem{LMP99} J. L. Lebowitz, A. Mazel and E. Presutti,
-Liquid-vapor phase transitions for systems with finite-range interactions,
-J. Stat. Phys. \textbf{94} (1999), 955--1025.
-\href{https://doi.org/10.1023/A:1004591218510}{doi:10.1023/A:1004591218510}.
+Liquid--vapor phase transitions for systems with finite-range interactions,
+J. Stat. Phys. \textbf{94} (1999), 955--1025,
+\href{https://doi.org/10.1023/A:1004591218510}{doi:10.1023/A:1004591218510}
+
+\bibitem{LebowitzPenrose} J. L. Lebowitz and O. Penrose,
+Rigorous treatment of the van der Waals--Maxwell theory of the liquid--vapor transition,
+J. Math. Phys. \textbf{7} (1966), 98--113,
+\href{https://doi.org/10.1063/1.1704821}{doi:10.1063/1.1704821}
 
 \bibitem{Lieb66} E. H. Lieb,
 Quantum-mechanical extension of the Lebowitz--Penrose theorem on the van der Waals theory,
-J. Math. Phys. \textbf{7} (1966), 1016--1024.
-\href{https://doi.org/10.1063/1.1704992}{doi:10.1063/1.1704992}.
+J. Math. Phys. \textbf{7} (1966), 1016--1024,
+\href{https://doi.org/10.1063/1.1704992}{doi:10.1063/1.1704992}
 
 \bibitem{LiebRuskai} E. H. Lieb and M. B. Ruskai,
 Proof of the strong subadditivity of quantum-mechanical entropy,
-J. Math. Phys. \textbf{14} (1973), 1938--1941.
-\href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
+J. Math. Phys. \textbf{14} (1973), 1938--1941,
+\href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}
 
 \bibitem{LiebYngvason} E. H. Lieb and J. Yngvason,
 Ground state energy of the low density Bose gas,
-Phys. Rev. Lett. \textbf{80} (1998), 2504--2507.
-\href{https://doi.org/10.1103/PhysRevLett.80.2504}{doi:10.1103/PhysRevLett.80.2504}.
+Phys. Rev. Lett. \textbf{80} (1998), 2504--2507,
+\href{https://doi.org/10.1103/PhysRevLett.80.2504}{doi:10.1103/PhysRevLett.80.2504}
 
 \bibitem{LiebYngvason2D} E. H. Lieb and J. Yngvason,
 The ground state energy of a dilute two-dimensional Bose gas,
-J. Stat. Phys. \textbf{103} (2001), 509--526.
-\href{https://doi.org/10.1023/A:1010337215241}{doi:10.1023/A:1010337215241}.
+J. Stat. Phys. \textbf{103} (2001), 509--526,
+\href{https://doi.org/10.1023/A:1010337215241}{doi:10.1023/A:1010337215241}
 
 \bibitem{LoomisWhitney} L. H. Loomis and H. Whitney,
 An inequality related to the isoperimetric inequality,
-Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962.
-\href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{doi:10.1090/S0002-9904-1949-09320-5}.
+Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962,
+\href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{doi:10.1090/S0002-9904-1949-09320-5}
 
 \bibitem{ReedSimon} M. Reed and B. Simon,
 \emph{Methods of Modern Mathematical Physics}, Vol.~IV: \emph{Analysis of Operators}, Academic Press, 1978.
@@ -1069,25 +1179,26 @@ Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962.
 
 \bibitem{Seiringer} R. Seiringer,
 Absence of bound states implies non-negativity of the scattering length,
-J. Spectr. Theory \textbf{2} (2012), 321--328.
-\href{https://doi.org/10.4171/JST/31}{doi:10.4171/JST/31}.
+J. Spectr. Theory \textbf{2} (2012), 321--328,
+\href{https://doi.org/10.4171/JST/31}{doi:10.4171/JST/31}
 
-\bibitem{Shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer,
-Some intersection theorems for ordered sets and graphs,
-J. Combin. Theory Ser. A \textbf{43} (1986), 23--37.
-\href{https://doi.org/10.1016/0097-3165(86)90019-1}{doi:10.1016/0097-3165(86)90019-1}.
+\bibitem{SimonOberwolfach} B. Simon,
+Fifteen problems in mathematical physics,
+in: \emph{Perspectives in Mathematics: Anniversary of Oberwolfach 1984} (W.~J\"ager, J.~Moser and R.~Remmert, eds.),
+Birkh\"auser, Basel, 1984, pp.~423--454,
+\href{https://math.caltech.edu/SimonPapers/R27.pdf}{math.caltech.edu/SimonPapers/R27.pdf}
 
 \bibitem{Ueltschi} D. Ueltschi,
 Geometric and probabilistic aspects of boson lattice models,
-in: \emph{In and Out of Equilibrium}, Birkh\"auser, Boston, 2002, 363--391.
-\href{https://doi.org/10.1007/978-1-4612-0063-5_17}{doi:10.1007/978-1-4612-0063-5\_17}.
-\href{https://arxiv.org/abs/math-ph/0103002}{arXiv:math-ph/0103002}.
+in: \emph{In and Out of Equilibrium}, Birkh\"auser, Boston, 2002, 363--391,
+\href{https://doi.org/10.1007/978-1-4612-0063-5_17}{doi:10.1007/978-1-4612-0063-5\_17} \textperiodcentered{}
+\href{https://arxiv.org/abs/math-ph/0103002}{arXiv:math-ph/0103002}
 
 \bibitem{Zwerger} W. Zwerger,
 Quantum-unbinding near a zero temperature liquid--gas transition,
-J. Stat. Mech. (2019), 103104.
-\href{https://doi.org/10.1088/1742-5468/ab3ccc}{doi:10.1088/1742-5468/ab3ccc}.
-\href{https://arxiv.org/abs/1906.01273}{arXiv:1906.01273}.
+J. Stat. Mech. (2019), article~103104,
+\href{https://doi.org/10.1088/1742-5468/ab3ccc}{doi:10.1088/1742-5468/ab3ccc} \textperiodcentered{}
+\href{https://arxiv.org/abs/1906.01273}{arXiv:1906.01273}
 
 \end{thebibliography}
 \end{document}
