@@ -1,3 +1,16 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron.**
+
+All four main theorems (and Proposition 6.1) are proved, given five cited results from the literature as explicit hypotheses at positive temperature (at zero temperature, Theorems 1.1–1.3 need no external inputs and Theorem 1.4 uses only local Rellich–Kondrachov compactness; inputs listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_quantum_van_der_waals_self_bound/
+<!-- LIVE-LINKS-END -->
+
 # What is proved
 
 Theorem numbers follow version 1.00 of *Bosons and Fermions with a Weak Attraction of Long but Finite Range Can Jump in Density and, at Temperature Zero, Hold Themselves Together* (DOI `10.5281/zenodo.25657239`). All four main theorems (Theorems 1.1, 1.2, 1.3, and 1.4) are formalized in Lean.
