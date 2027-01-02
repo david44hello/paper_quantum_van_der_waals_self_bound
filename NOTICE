@@ -1,0 +1,21 @@
+Copyright (C) Dave Goel 2026--now.
+
+Our own Lean sources and their documentation in this snapshot are licensed under
+CC-BY-NC-SA-4.0, see LICENSE.
+
+The Lean development uses Mathlib under the Apache License, Version 2.0
+(see licenses/Apache-2.0.txt).
+
+The scalar analysis, the short and long forces, the square-well example, the
+lattice hull and connected set arguments, and the weighted form of Shearer's
+inequality are adapted from Dave Goel's companion work on the density jump
+of classical hard spheres, included under the Apache License, Version 2.0
+(see licenses/Apache-2.0.txt).
+
+The files below QuantumVDW/Support/OAI are adapted from OpenAI's math
+repository, https://github.com/openai/math, revision
+25d68c071b4859f800ddbe07a3d51f37830104d2, under the Apache License,
+Version 2.0 (see licenses/Apache-2.0.txt). The source path is
+lean/OAI/MeasureTheory/Falconer. The modules and imports have been changed
+for Lean 4.37.1. The extraction keeps the finite coordinate-deletion theorem
+and its dependencies.

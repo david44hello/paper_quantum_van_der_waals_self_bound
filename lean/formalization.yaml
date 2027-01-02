@@ -1,0 +1,174 @@
+version: v0.4
+project:
+  name: Quantum van der Waals Phase Transition and Ground-State Self-Binding
+  description: >-
+    Lean 4 formalization of Theorems 1.1, 1.2(a)-(b), 1.3, and 1.4 of version 3
+    of the paper for identical bosons or fermions in R^d (d >= 2) with a hard
+    core, a bounded finite-range short force, and a weak long-range Kac
+    attraction. At zero temperature (g.T = 0), QuantumVDW.zero_temp_unconditional
+    proves Theorem 1.1 (DensityJump), Theorem 1.2(a)-(b) (TypicalStrengths and
+    UniformRange), and Theorem 1.3 (SelfBinding) with zero external hypotheses,
+    and QuantumVDW.zero_temp_drop proves Theorem 1.4 (Drop: two-sided
+    min(N, N^((d-1)/d)/gamma) surface-energy bounds, strict splitting on every
+    [N_0, C*N_0] with N_0 >= gamma^(-d), and variational bound clusters) taking
+    only local Rellich-Kondrachov compactness (Published.Rellich). For all
+    temperatures 0 <= g.T, QuantumVDW.all_targets proves all four theorems from
+    five explicit published Prop hypotheses (Published.ThermalLimit,
+    Published.ThermalReference, Published.FockEntropy, Published.FockSSA, all
+    guarded by 0 < g.T -> ..., and Published.Rellich), with Proposition 4.2(a),
+    multi-cube eq:SvsT, Lemma 2.1(b), Lemma 2.2(a), and Proposition 5.2 corridor
+    gluing proved in Lean. The finite-volume pressure uses finite-rank Dirichlet
+    trial mixtures, Theorem 1.4 encodes bound clusters as relative quadratic-form
+    minimizers, and the dilute hard-disk/hard-ball remarks are outside this
+    entry.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.quant-gas]
+  msc2020: [82B26, 82B10, 81V70]
+sources:
+- title: "Bosons and Fermions with a Weak Attraction of Long but Finite Range Can Jump in Density and, at Temperature Zero, Hold Themselves Together"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25657238"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25657238
+  relationship: formalizes
+  note: "Concept DOI for the paper; theorem numbering and statements follow version 3, DOI 10.5281/zenodo.25701117 (unchanged from version 1, DOI 10.5281/zenodo.25657239)."
+- title: "Statistical Mechanics: Rigorous Results"
+  authors: ["David Ruelle"]
+  id: "ISBN:978-0-8053-8360-7"
+  type: book
+  relationship: other
+  note: "W. A. Benjamin (1969). Supplies the 0 < g.T thermodynamic pressure limit (Published.ThermalLimit), reference free-energy admissibility (Published.ThermalReference), and single-cube Neumann free-particle Gibbs entropy-kinetic bound (Fock.CorridorReduction.cube_svsT inside Published.FockSSA) in QuantumVDW.all_targets; none is used at g.T = 0."
+- title: "Proof of the strong subadditivity of quantum-mechanical entropy"
+  authors: ["Elliott H. Lieb", "Mary Beth Ruskai"]
+  id: "10.1063/1.1666274"
+  type: paper
+  location: https://doi.org/10.1063/1.1666274
+  relationship: other
+  note: "J. Math. Phys. 14 (1973), 1938-1941. Supplies strong subadditivity of von Neumann entropy used in Published.FockEntropy and Published.FockSSA (0 < g.T only) in QuantumVDW.all_targets."
+- title: "The thermodynamic limit of quantum Coulomb systems. Part II. Applications"
+  authors: ["Christian Hainzl", "Mathieu Lewin", "Jan Philip Solovej"]
+  id: "10.1016/j.aim.2008.12.011"
+  type: paper
+  location: https://doi.org/10.1016/j.aim.2008.12.011
+  relationship: other
+  note: "Adv. Math. 221 (2009), 488-546, Proposition 14 and Appendix A. Supplies Fock-space entropy subadditivity and spatial-mask partial-trace subadditivity in Published.FockEntropy and Published.FockSSA (0 < g.T only) in QuantumVDW.all_targets."
+- title: "Methods of Modern Mathematical Physics, Vol. IV: Analysis of Operators"
+  authors: ["Michael Reed", "Barry Simon"]
+  id: "ISBN:978-0-12-585004-9"
+  type: book
+  relationship: other
+  note: "Academic Press (1978). Supplies local Rellich-Kondrachov compactness on bounded cubes (Published.Rellich), used only for the bound-cluster attainment clause of Theorem 1.4 in QuantumVDW.zero_temp_drop and QuantumVDW.all_targets."
+- title: "Quantum-mechanical extension of the Lebowitz-Penrose theorem on the van der Waals theory"
+  authors: ["Elliott H. Lieb"]
+  id: "10.1063/1.1704992"
+  type: paper
+  location: https://doi.org/10.1063/1.1704992
+  relationship: background
+  note: "J. Math. Phys. 7 (1966), 1016-1024. Infinite-range quantum van der Waals-Maxwell limit (reproved in QuantumVDW/PressureLimit.lean for Lemma 2.2(c))."
+related_formalizations:
+- id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2"
+  relationship: builds-on
+  note: "QuantumVDW/Support/OAI adapts lean/OAI/MeasureTheory/Falconer (finite coordinate-deletion Loomis-Whitney inequality and its dependencies) from openai/math revision 25d68c071b4859f800ddbe07a3d51f37830104d2 under Apache-2.0, updated for Lean 4.37.1."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Quantum van der Waals Phase Transition and Ground-State Self-Binding
+  abstract: >-
+    Lean 4 formalization of Theorems 1.1-1.4 of version 3 of the paper:
+    finite-range first-order density jumps for bosons and fermions in R^d
+    (d >= 2) at every temperature T >= 0, zero-temperature self-binding from
+    vacuum, two-sided N^((d-1)/d)/gamma liquid-drop surface scaling, and
+    arbitrarily large bound clusters. At T = 0, Theorems 1.1-1.3 require zero
+    external hypotheses and Theorem 1.4 uses only local Rellich compactness; at
+    T > 0, four explicit published thermodynamic and Section 2.1 Fock-space
+    hypotheses are named.
+status:
+  scope: >-
+    Theorems 1.1, 1.2(a)-(b), 1.3, and 1.4 of version 3 of the paper (identical
+    numbering to version 1). At g.T = 0, Theorems 1.1-1.3 are proved with zero
+    external hypotheses (QuantumVDW.zero_temp_unconditional) and Theorem 1.4
+    uses only Published.Rellich (QuantumVDW.zero_temp_drop). At arbitrary
+    0 <= g.T, QuantumVDW.all_targets takes five explicit published Prop
+    hypotheses (four guarded by 0 < g.T -> ..., plus Published.Rellich). The
+    non-theorem dilute hard-disk/hard-ball remarks are outside this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The finite-volume pressure is defined as a Dirichlet variational pressure
+    over finite-rank orthogonal mixtures (zero extension imposes the boundary
+    condition and hard core). In Theorem 1.4, Gas.boundCluster expresses a bound
+    cluster variationally as a normalized minimizer of the relative quadratic
+    form; operator-theoretic identification with a Hamiltonian eigenvector is
+    outside the formal proof. In Theorem 1.2(b) (UniformRange), the comparison
+    kink point for each alpha may depend on gamma, matching the literal printed
+    quantifier order. At 0 < g.T, Published.ThermalLimit,
+    Published.ThermalReference, Published.FockEntropy, and Published.FockSSA
+    encode the cited Ruelle / Lieb-Ruskai / HLS Section 2.1 inputs in spectral
+    partial-trace form; identifying those conventions with operator-theoretic
+    Fock-space traces is outside the formal proof. The unnumbered Section 1.2
+    deduction that a(rho)/rho -> 0 yields SelfBoundData for almost every
+    sufficiently large alpha when T = 0 and phi >= 0 is not a separate compared
+    declaration, and the dilute hard-disk and hard-ball remarks are omitted.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: QuantumVDW
+  statements:
+  - source: "Theorems 1.1, 1.2(a)-(b), and 1.3 (T = 0)"
+    lean: QuantumVDW.zero_temp_unconditional
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional zero-temperature (g.T = 0) proof for bosons and fermions in
+      d >= 2 with zero external hypotheses: DensityJump g (Theorem 1.1),
+      TypicalStrengths and UniformRange (Theorem 1.2(a)-(b)), and SelfBinding g
+      (Theorem 1.3).
+  - source: "Theorem 1.4 (T = 0)"
+    lean: QuantumVDW.zero_temp_drop
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Zero-temperature (g.T = 0) proof of Drop g (two-sided min(N,
+      N^((d-1)/d)/gamma) surface-energy bounds, strict splitting in every
+      [N_0, C*N_0] with N_0 >= gamma^(-d), and variational bound clusters),
+      taking only Published.Rellich for ground-state attainment.
+  - source: "Theorems 1.1, 1.2(a)-(b), 1.3, and 1.4 (all T >= 0)"
+    lean: QuantumVDW.all_targets
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      All-temperature (0 <= g.T) proof of DensityJump g, TypicalStrengths and
+      UniformRange, SelfBinding g, and Drop g taking the five explicit named
+      Prop hypotheses Published.ThermalLimit, Published.ThermalReference,
+      Published.FockEntropy, Published.FockSSA (all guarded by 0 < g.T -> ...),
+      and Published.Rellich.
